@@ -44,7 +44,8 @@ jobs:
             "openclaw-free/AGENTS.md",
             "openclaw-free/SOUL.md",
             "openclaw-free/IDENTITY.md",
-            "openclaw-free/USER.md"
+            "openclaw-free/USER.md",
+            "openclaw-free/MEMORY.md"
           )
           foreach ($file in $required) {
             if (-not (Test-Path $file)) { throw "Missing required file: $file" }
