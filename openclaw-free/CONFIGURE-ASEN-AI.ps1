@@ -34,9 +34,9 @@ Invoke-OpenClaw @("config", "set", "agents.defaults.workspace", $Workspace)
 Invoke-OpenClaw @("config", "set", "agents.defaults.skipBootstrap", "true")
 Invoke-OpenClaw @("config", "set", "tools.fs.workspaceOnly", "true")
 Invoke-OpenClaw @("config", "set", "tools.exec.applyPatch.workspaceOnly", "true")
-Invoke-OpenClaw @("config", "set", "tools.exec.security", "allowlist")
-Invoke-OpenClaw @("config", "set", "tools.exec.ask", "on-miss")
+Invoke-OpenClaw @("config", "set", "tools.exec.mode", "ask")
 Invoke-OpenClaw @("config", "set", "tools.exec.askFallback", "deny")
+Invoke-OpenClaw @("config", "set", "tools.exec.strictInlineEval", "true")
 Invoke-OpenClaw @("config", "set", "tools.elevated.enabled", "false")
 Invoke-OpenClaw @("config", "set", "gateway.bind", "loopback")
 
@@ -49,8 +49,8 @@ Write-Host "Validating configuration..."
 $configStatus = $LASTEXITCODE
 
 Write-Host ""
-Write-Host "Checking model access..."
-& $Cli models status --probe --probe-provider openai
+Write-Host "Checking saved model authentication status (no live model request)... "
+& $Cli models status --check
 $modelStatus = $LASTEXITCODE
 
 Write-Host ""
