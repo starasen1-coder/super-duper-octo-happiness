@@ -52,7 +52,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 ```
 
 Скрипт:
-- копирует AGENTS.md, SOUL.md, IDENTITY.md и USER.md в workspace;
+- копирует AGENTS.md, SOUL.md, IDENTITY.md, USER.md и MEMORY.md в workspace;
 - ограничивает файловые инструменты workspace;
 - включает подтверждение команд, запрещает автоматический fallback на исполнение;
 - отключает elevated execution;
