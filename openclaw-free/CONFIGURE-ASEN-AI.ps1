@@ -42,6 +42,13 @@ Invoke-OpenClaw @("config", "set", "gateway.bind", "loopback")
 
 Write-Host ""
 Write-Host "ASEN AI workspace configured: $Workspace" -ForegroundColor Green
+
+Write-Host ""
+Write-Host "Validating configuration..."
+& $Cli config validate
+$configStatus = $LASTEXITCODE
+
+Write-Host ""
 Write-Host "Checking model access..."
 & $Cli models status --probe --probe-provider openai
 $modelStatus = $LASTEXITCODE
