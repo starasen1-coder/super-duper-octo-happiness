@@ -1,0 +1,59 @@
+name: ASEN AI Windows setup validation
+
+on:
+  push:
+    branches: [agent-reach-setup]
+    paths:
+      - "openclaw-free/**"
+      - ".github/workflows/asen-ai-windows-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell setup scripts
+        shell: pwsh
+        run: |
+          $files = @(
+            "openclaw-free/INSTALL-ASEN-AI.ps1",
+            "openclaw-free/CONFIGURE-ASEN-AI.ps1"
+          )
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path $file), [ref]$tokens, [ref]$errors
+            ) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | Format-List | Out-String | Write-Error
+              throw "PowerShell parse failed: $file"
+            }
+            Write-Host "PowerShell syntax OK: $file"
+          }
+      - name: Check workspace files and pinned installer digest
+        shell: pwsh
+        run: |
+          $required = @(
+            "openclaw-free/README.md",
+            "openclaw-free/AGENTS.md",
+            "openclaw-free/SOUL.md",
+            "openclaw-free/IDENTITY.md",
+            "openclaw-free/USER.md"
+          )
+          foreach ($file in $required) {
+            if (-not (Test-Path $file)) { throw "Missing required file: $file" }
+          }
+          $installer = Get-Content "openclaw-free/INSTALL-ASEN-AI.ps1" -Raw
+          if ($installer -notmatch 'ExpectedSha256 = "[0-9a-f]{64}"') {
+            throw "Installer SHA-256 pin missing or malformed"
+          }
+          if ($installer -notmatch 'openclaw-windows-node/releases/download/v2026\.12\.16') {
+            throw "Installer URL is not pinned to the reviewed release"
+          }
+          Write-Host "Workspace package and installer pin checks passed."
