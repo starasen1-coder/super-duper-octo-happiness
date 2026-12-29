@@ -14,7 +14,7 @@ if (-not (Test-Path $Cli)) {
 }
 
 New-Item -ItemType Directory -Force -Path $Workspace | Out-Null
-$files = @("AGENTS.md", "SOUL.md", "IDENTITY.md", "USER.md")
+$files = @("AGENTS.md", "SOUL.md", "IDENTITY.md", "USER.md", "MEMORY.md")
 foreach ($name in $files) {
     $from = Join-Path $Source $name
     if (-not (Test-Path $from)) { throw "Required profile file missing: $from" }
