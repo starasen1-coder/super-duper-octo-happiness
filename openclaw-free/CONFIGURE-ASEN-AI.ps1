@@ -57,7 +57,7 @@ Write-Host "Checking Gateway..."
 $gatewayStatus = $LASTEXITCODE
 
 Write-Host ""
-if ($modelStatus -ne 0 -or $auditStatus -ne 0 -or $gatewayStatus -ne 0) {
+if ($configStatus -ne 0 -or $modelStatus -ne 0 -or $auditStatus -ne 0 -or $gatewayStatus -ne 0) {
     Write-Warning "At least one readiness check needs attention. Do not expose the Gateway to the Internet. Send the exact diagnostics for review."
 } else {
     Write-Host "Base checks completed. Open the agent UI with: openclaw dashboard" -ForegroundColor Green
